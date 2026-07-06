@@ -12,7 +12,7 @@
      CONFIG — fill these in before hosting
      ========================================================= */
   /* See the <script id="config"> block near the bottom of <body> */
-
+ 
   :root {
     --paper: #F7F4EE;
     --paper-edge: #EFEAE0;
@@ -24,9 +24,9 @@
     --brass-dark: #96723F;
     --danger: #B0524A;
   }
-
+ 
   * { box-sizing: border-box; }
-
+ 
   html, body {
     margin: 0;
     padding: 0;
@@ -35,19 +35,19 @@
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
   }
-
+ 
   body {
     display: flex;
     justify-content: center;
     padding: 32px 16px 64px;
   }
-
+ 
   .jrnl-page {
     width: 100%;
     max-width: 720px;
     position: relative;
   }
-
+ 
   .jrnl-topbar {
     display: flex;
     align-items: center;
@@ -56,13 +56,13 @@
     gap: 12px;
     flex-wrap: wrap;
   }
-
+ 
   .jrnl-datewrap {
     display: flex;
     align-items: center;
     gap: 6px;
   }
-
+ 
   .jrnl-navbtn {
     background: none;
     border: 1px solid var(--rule);
@@ -79,7 +79,7 @@
   }
   .jrnl-navbtn:hover { background: #fff; border-color: var(--brass); color: var(--brass-dark); }
   .jrnl-navbtn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-
+ 
   .jrnl-datelabel {
     font-family: 'Source Serif 4', serif;
     font-size: 15px;
@@ -99,7 +99,7 @@
     font-weight: 600;
     margin-top: 2px;
   }
-
+ 
   .jrnl-streak {
     display: flex;
     align-items: center;
@@ -108,7 +108,7 @@
     color: var(--slate);
     font-weight: 500;
   }
-
+ 
   .jrnl-history-btn {
     background: none;
     border: none;
@@ -122,7 +122,7 @@
     border-radius: 6px;
   }
   .jrnl-history-btn:hover { background: #fff; color: var(--ink); }
-
+ 
   .jrnl-sheet {
     background: var(--paper);
     border-radius: 3px 10px 10px 3px;
@@ -150,7 +150,7 @@
     opacity: 0.5;
     pointer-events: none;
   }
-
+ 
   .jrnl-heading {
     font-family: 'Source Serif 4', serif;
     font-size: 26px;
@@ -162,7 +162,7 @@
     color: var(--slate);
     margin: 0 0 28px;
   }
-
+ 
   .jrnl-prompt { margin-bottom: 22px; }
   .jrnl-prompt label {
     display: block;
@@ -188,7 +188,7 @@
   }
   .jrnl-prompt textarea::placeholder { color: #B3ADA0; }
   .jrnl-prompt textarea:focus { outline: none; border-bottom-color: var(--brass); }
-
+ 
   .jrnl-divider {
     display: flex;
     align-items: center;
@@ -209,7 +209,7 @@
     font-weight: 600;
     white-space: nowrap;
   }
-
+ 
   .jrnl-hourrow {
     display: grid;
     grid-template-columns: 64px 1fr;
@@ -234,7 +234,7 @@
   }
   .jrnl-hourinput::placeholder { color: #C6C0B3; }
   .jrnl-hourinput:focus { outline: none; background: #FBF9F4; }
-
+ 
   .jrnl-savestate {
     position: absolute;
     top: 14px;
@@ -242,7 +242,7 @@
     font-size: 11px;
     color: var(--slate);
   }
-
+ 
   .jrnl-loading, .jrnl-error {
     text-align: center;
     padding: 60px 20px;
@@ -251,7 +251,7 @@
     font-style: italic;
   }
   .jrnl-error { color: var(--danger); }
-
+ 
   .jrnl-history-panel {
     background: var(--paper);
     border-radius: 10px;
@@ -291,7 +291,7 @@
   .jrnl-history-item:hover { background: var(--paper-edge); }
   .jrnl-history-item.is-active { background: rgba(184,146,90,0.12); color: var(--brass-dark); font-weight: 600; }
   .jrnl-history-empty { font-size: 13px; color: var(--slate); font-style: italic; }
-
+ 
   .jrnl-login {
     background: var(--paper);
     border-radius: 10px;
@@ -335,7 +335,7 @@
     font-weight: 400;
   }
   .jrnl-login .switch-mode:hover { background: none; color: var(--ink); }
-
+ 
   .jrnl-signout {
     font-size: 11px;
     color: var(--slate);
@@ -344,7 +344,7 @@
     cursor: pointer;
     text-decoration: underline;
   }
-
+ 
   @media (max-width: 520px) {
     .jrnl-sheet { padding: 26px 18px 32px; }
     .jrnl-sheet::before { left: 30px; }
@@ -354,11 +354,11 @@
 </style>
 </head>
 <body>
-
+ 
 <div class="jrnl-page" id="app">
   <div class="jrnl-loading">Turning to the page…</div>
 </div>
-
+ 
 <!-- =========================================================
      CONFIG — put your Supabase project values here
      ========================================================= -->
@@ -366,14 +366,14 @@
   window.SUPABASE_URL = "https://mxfzpbadvpqsanuqyvvk.supabase.co";
   window.SUPABASE_ANON_KEY = "sb_publishable_KmN8MvmAq91tyqKxHQc7vg_AUY-_9ZE";
 </script>
-
+ 
 <script>
 const HOURS = [
   "4 AM","5 AM","6 AM","7 AM","8 AM","9 AM","10 AM","11 AM","12 PM",
   "1 PM","2 PM","3 PM","4 PM","5 PM","6 PM","7 PM","8 PM","9 PM",
   "10 PM","11 PM","12 AM","1 AM","2 AM","3 AM"
 ];
-
+ 
 const PROMPTS = [
   { key: "grateful", label: "Who am I going to tell I'm grateful for today?" },
   { key: "excited", label: "What am I excited for today?" },
@@ -382,11 +382,11 @@ const PROMPTS = [
   { key: "bold", label: "What's one bold action or conversation I'm going to have today?" },
   { key: "word", label: "What's one word to describe the person I'm going to be today?" },
 ];
-
+ 
 function emptyEntry() {
   return { grateful: "", excited: "", stress: "", uncomfortable: "", bold: "", word: "", hours: {} };
 }
-
+ 
 function todayKey(d = new Date()) {
   const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
   return `${y}-${m}-${day}`;
@@ -401,10 +401,10 @@ function addDays(key, delta) {
   dt.setDate(dt.getDate()+delta);
   return todayKey(dt);
 }
-
+ 
 // ---- Supabase setup ----
-const supabase = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
-
+const sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+ 
 let state = {
   user: null,
   dateKey: todayKey(),
@@ -416,13 +416,13 @@ let state = {
   authError: "",
   authMode: "signin", // "signin" | "signup"
 };
-
+ 
 let saveTimer = null;
 const app = document.getElementById("app");
-
+ 
 // ---- Data access ----
 async function fetchEntry(dateKey) {
-  const { data, error } = await supabase
+  const { data, error } = await sb
     .from("journal_entries")
     .select("content")
     .eq("user_id", state.user.id)
@@ -431,9 +431,9 @@ async function fetchEntry(dateKey) {
   if (error) { console.error(error); return emptyEntry(); }
   return data ? data.content : emptyEntry();
 }
-
+ 
 async function fetchAllDates() {
-  const { data, error } = await supabase
+  const { data, error } = await sb
     .from("journal_entries")
     .select("entry_date")
     .eq("user_id", state.user.id)
@@ -441,15 +441,15 @@ async function fetchAllDates() {
   if (error) { console.error(error); return []; }
   return data.map(r => r.entry_date);
 }
-
+ 
 async function persistEntry(dateKey, entry) {
-  const { error } = await supabase
+  const { error } = await sb
     .from("journal_entries")
     .upsert({ user_id: state.user.id, entry_date: dateKey, content: entry }, { onConflict: "user_id,entry_date" });
   if (error) { console.error(error); return false; }
   return true;
 }
-
+ 
 function computeStreak(dates) {
   const set = new Set(dates);
   let cursor = todayKey();
@@ -458,7 +458,7 @@ function computeStreak(dates) {
   while (set.has(cursor)) { count++; cursor = addDays(cursor, -1); }
   return count;
 }
-
+ 
 // ---- Rendering ----
 function render() {
   if (!state.user) { renderLogin(); return; }
@@ -466,10 +466,10 @@ function render() {
     app.innerHTML = `<div class="jrnl-loading">Turning to the page…</div>`;
     return;
   }
-
+ 
   const streak = computeStreak(state.allDates);
   const isToday = state.dateKey === todayKey();
-
+ 
   app.innerHTML = `
     <div class="jrnl-topbar">
       <div class="jrnl-datewrap">
@@ -486,7 +486,7 @@ function render() {
         <button class="jrnl-signout" id="signoutBtn">Sign out</button>
       </div>
     </div>
-
+ 
     <div class="jrnl-history-panel ${state.historyOpen ? 'open' : ''}" id="historyPanel">
       <h3>Past entries</h3>
       ${state.allDates.length === 0
@@ -501,21 +501,21 @@ function render() {
           </div>`
       }
     </div>
-
+ 
     <div class="jrnl-sheet">
       <span class="jrnl-savestate">${state.saveState === "saving" ? "Saving…" : state.saveState === "error" ? "Not saved — check connection" : "Saved"}</span>
       <h1 class="jrnl-heading">Daily Reflection</h1>
       <p class="jrnl-subheading">Six questions, answered honestly, take less time than the drive to work.</p>
-
+ 
       ${PROMPTS.map(p => `
         <div class="jrnl-prompt">
           <label for="prompt-${p.key}">${p.label}</label>
           <textarea id="prompt-${p.key}" data-key="${p.key}" rows="${p.key === 'stress' || p.key === 'bold' ? 2 : 1}" placeholder="Write here…">${escapeHtml(state.entry[p.key] || "")}</textarea>
         </div>
       `).join('')}
-
+ 
       <div class="jrnl-divider"><span>Hour by Hour</span></div>
-
+ 
       <div class="jrnl-hours">
         ${HOURS.map((h, idx) => `
           <div class="jrnl-hourrow">
@@ -526,34 +526,34 @@ function render() {
       </div>
     </div>
   `;
-
+ 
   attachHandlers();
 }
-
+ 
 function escapeHtml(str) {
   const div = document.createElement("div");
   div.textContent = str;
   return div.innerHTML;
 }
-
+ 
 function attachHandlers() {
   document.getElementById("prevBtn").addEventListener("click", () => changeDate(addDays(state.dateKey, -1)));
   document.getElementById("nextBtn").addEventListener("click", () => changeDate(addDays(state.dateKey, 1)));
   document.getElementById("dateLabel").addEventListener("click", toggleHistory);
   document.getElementById("historyBtn").addEventListener("click", toggleHistory);
   document.getElementById("signoutBtn").addEventListener("click", signOut);
-
+ 
   document.querySelectorAll(".jrnl-history-item").forEach(btn => {
     btn.addEventListener("click", () => changeDate(btn.dataset.date, true));
   });
-
+ 
   document.querySelectorAll(".jrnl-prompt textarea").forEach(el => {
     el.addEventListener("input", (e) => {
       state.entry[e.target.dataset.key] = e.target.value;
       scheduleSave();
     });
   });
-
+ 
   document.querySelectorAll(".jrnl-hourinput").forEach(el => {
     el.addEventListener("input", (e) => {
       if (!state.entry.hours) state.entry.hours = {};
@@ -562,12 +562,12 @@ function attachHandlers() {
     });
   });
 }
-
+ 
 function toggleHistory() {
   state.historyOpen = !state.historyOpen;
   render();
 }
-
+ 
 async function changeDate(newKey, closeHistory = false) {
   state.dateKey = newKey;
   state.loading = true;
@@ -578,7 +578,7 @@ async function changeDate(newKey, closeHistory = false) {
   state.saveState = "saved";
   render();
 }
-
+ 
 function scheduleSave() {
   state.saveState = "saving";
   if (saveTimer) clearTimeout(saveTimer);
@@ -593,7 +593,7 @@ function scheduleSave() {
     if (el) el.textContent = state.saveState === "saving" ? "Saving…" : state.saveState === "error" ? "Not saved — check connection" : "Saved";
   }, 600);
 }
-
+ 
 // ---- Auth ----
 function renderLogin() {
   const isSignup = state.authMode === "signup";
@@ -613,7 +613,7 @@ function renderLogin() {
       <button class="switch-mode" id="switchMode">${isSignup ? "Already have an account? Sign in" : "New here? Create an account"}</button>
     </div>
   `;
-
+ 
   document.getElementById("authSubmit").addEventListener("click", handleAuthSubmit);
   document.getElementById("authPassword").addEventListener("keydown", (e) => { if (e.key === "Enter") handleAuthSubmit(); });
   document.getElementById("switchMode").addEventListener("click", () => {
@@ -622,7 +622,7 @@ function renderLogin() {
     render();
   });
 }
-
+ 
 async function handleAuthSubmit() {
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
@@ -631,31 +631,31 @@ async function handleAuthSubmit() {
     render();
     return;
   }
-
-  const fn = state.authMode === "signup" ? supabase.auth.signUp : supabase.auth.signInWithPassword;
+ 
+  const fn = state.authMode === "signup" ? sb.auth.signUp : sb.auth.signInWithPassword;
   const { data, error } = await fn({ email, password });
-
+ 
   if (error) {
     state.authError = error.message;
     render();
     return;
   }
-
+ 
   if (state.authMode === "signup" && !data.session) {
     state.authError = "Check your email to confirm your account, then sign in.";
     render();
     return;
   }
-
+ 
   await initForUser(data.user);
 }
-
+ 
 async function signOut() {
-  await supabase.auth.signOut();
+  await sb.auth.signOut();
   state.user = null;
   render();
 }
-
+ 
 async function initForUser(user) {
   state.user = user;
   state.loading = true;
@@ -665,10 +665,10 @@ async function initForUser(user) {
   state.loading = false;
   render();
 }
-
+ 
 // ---- Boot ----
 (async function boot() {
-  const { data } = await supabase.auth.getSession();
+  const { data } = await sb.auth.getSession();
   if (data.session) {
     await initForUser(data.session.user);
   } else {
@@ -678,3 +678,4 @@ async function initForUser(user) {
 </script>
 </body>
 </html>
+ 
